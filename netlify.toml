@@ -1,0 +1,8 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/wrap"
+  to = "/.netlify/functions/wrap"
+  status = 200

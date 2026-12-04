@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yearnote — Your 2026, Wrapped by AI</title>
+<meta name="description" content="Turn the moments of your year into a personal wrapped story, written by AI through the Netlify AI Gateway.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">✨ Yearnote</div>
+  <div class="tag">Your 2026, wrapped by AI</div>
+</header>
+
+<main>
+  <!-- ============ FORM VIEW ============ -->
+  <section id="view-form" class="view">
+    <div class="hero">
+      <h1>Your year,<br><span class="grad">beautifully wrapped.</span></h1>
+      <p class="sub">Answer seven small questions about your 2026. Our AI storyteller — powered by the <strong>Netlify AI Gateway</strong>, no API keys involved — turns them into your personal year-in-review story.</p>
+    </div>
+
+    <form id="wrap-form" novalidate>
+      <div class="grid">
+        <label class="field">
+          <span>Your name *</span>
+          <input name="name" type="text" maxlength="60" placeholder="e.g. Angga" autocomplete="name" required>
+        </label>
+        <label class="field">
+          <span>What do you do?</span>
+          <input name="role" type="text" maxlength="120" placeholder="e.g. indie builder & bounty hunter">
+        </label>
+        <label class="field wide">
+          <span>Biggest win of the year *</span>
+          <textarea name="win" rows="2" maxlength="280" placeholder="e.g. shipped my first paid product after months of side projects"></textarea>
+        </label>
+        <label class="field wide">
+          <span>Hardest moment *</span>
+          <textarea name="hard" rows="2" maxlength="280" placeholder="e.g. lost a client in March and had to rebuild my pipeline from zero"></textarea>
+        </label>
+        <label class="field">
+          <span>New skill you learned</span>
+          <input name="skill" type="text" maxlength="120" placeholder="e.g. prompt engineering">
+        </label>
+        <label class="field">
+          <span>Favorite tool</span>
+          <input name="tool" type="text" maxlength="120" placeholder="e.g. Netlify">
+        </label>
+        <label class="field">
+          <span>A number that mattered</span>
+          <input name="number" type="text" maxlength="120" placeholder="e.g. 214 deploys, 0 regrets">
+        </label>
+        <label class="field">
+          <span>Lesson of the year</span>
+          <input name="lesson" type="text" maxlength="200" placeholder="e.g. small steps daily beat big plans monthly">
+        </label>
+        <label class="field wide">
+          <span>Goal for 2027</span>
+          <input name="goal" type="text" maxlength="200" placeholder="e.g. launch one product people pay for">
+        </label>
+      </div>
+
+      <p id="form-error" class="error" role="alert" hidden></p>
+
+      <div class="actions">
+        <button type="submit" id="btn-generate" class="btn primary">✨ Wrap my year</button>
+        <button type="button" id="btn-sample" class="btn ghost">Try a sample year</button>
+      </div>
+      <p class="fineprint">Free to use. Your answers are sent to an AI model only to write your story — nothing is stored on a server.</p>
+    </form>
+  </section>
+
+  <!-- ============ LOADING VIEW ============ -->
+  <section id="view-loading" class="view" hidden>
+    <div class="loader">
+      <div class="sparkles" aria-hidden="true"><span>✨</span><span>📖</span><span>🎁</span></div>
+      <h2 id="loading-line">Reading your year…</h2>
+      <p class="sub">The AI storyteller is writing your wrapped story via the Netlify AI Gateway.</p>
+    </div>
+  </section>
+
+  <!-- ============ DECK VIEW ============ -->
+  <section id="view-deck" class="view" hidden>
+    <div class="deck" id="deck">
+      <div class="segments" id="segments" aria-hidden="true"></div>
+      <div class="slides" id="slides"></div>
+      <button class="nav prev" id="btn-prev" aria-label="Previous card">‹</button>
+      <button class="nav next" id="btn-next" aria-label="Next card">›</button>
+    </div>
+
+    <p id="deck-note" class="fineprint center" hidden></p>
+
+    <div class="deck-actions">
+      <div class="remix">
+        <span>Remix the tone:</span>
+        <button class="chip" data-tone="hype">🔥 Hype</button>
+        <button class="chip" data-tone="reflective">🌙 Reflective</button>
+        <button class="chip" data-tone="funny">😄 Funny</button>
+      </div>
+      <div class="row">
+        <button id="btn-download" class="btn primary">⬇ Download share card</button>
+        <button id="btn-again" class="btn ghost">Start over</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Built for <strong>Netlify Unwrapped</strong> · Track 2 (Year in Review) · Powered by the <strong>Netlify AI Gateway</strong> — zero API keys, zero accounts to manage.</p>
+  <p class="fineprint">Privacy: your answers are processed in memory to generate your story and are not stored. AI-generated text may be imperfect — it's your story, edit freely.</p>
+</footer>
+
+<canvas id="share-canvas" width="1080" height="1350" hidden></canvas>
+<script src="app.js"></script>
+</body>
+</html>
